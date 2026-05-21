@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Todo;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class TodoController extends Controller
 {
@@ -31,6 +32,45 @@ class TodoController extends Controller
     {
         $todo->update(['status' => true]);
 
+        return redirect()->route('todo.index');
+    }
+
+    public function edit(Todo $todo)
+    {
+        $categories = Category::all();
+
+        return view('todos.edit', compact('categories', 'todo'));
+    }
+
+    public function update(Request $request, Todo $todo)
+    {
+        $request->validate([
+            'image' => 'nullable|max:2000|image',
+            'title' => 'required|min:5',
+            'category_id' => 'required|integer',
+            'description' => 'required|min:5',
+        ]);
+
+        if ($request->hasFile('image')) {
+            Storage::delet('/storage/image'.$todo->image);
+            $file_name = time().'-'.$request->image->getClientOriginalName();
+            $request->image->storeAs('images', $file_name);
+        }
+
+        $todo->update(
+            ['category_id' => $request->category_id,
+                'image' => $request->hasFile('image') ? $file_name : $todo->image,
+                'title' => $request->title,
+                'description' => $request->description,
+            ],
+        );
+
+        return redirect()->route('todo.index');
+    }
+
+    public function delete(Todo $todo)
+    {
+        $todo->delete();
         return redirect()->route('todo.index');
     }
 

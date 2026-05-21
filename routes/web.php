@@ -8,6 +8,9 @@ Route::get('/', [TodoController::class, 'index'])->name('todo.index');
 Route::get('/todo/create', [TodoController::class, 'create'])->name('todo.create');
 Route::get('/todo/{todo}', [TodoController::class, 'show'])->name('todo.show');
 Route::get('/todo/{todo}/completed', [TodoController::class, 'completed'])->name('todo.completed');
+Route::get('/todo/{todo}/edit', [TodoController::class, 'edit'])->name('todo.edit');
+Route::put('/todo/{todo}/', [TodoController::class, 'update'])->name('todo.update');
+Route::delete('/todo/{todo}/', [TodoController::class, 'delete'])->name('todo.delete');
 Route::post('/todo', [TodoController::class, 'store'])->name('todo.store');
 
 // Category Route
