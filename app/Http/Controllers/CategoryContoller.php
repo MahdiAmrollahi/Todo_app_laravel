@@ -31,4 +31,27 @@ class CategoryContoller extends Controller
 
         return redirect()->route('category.index');
     }
+
+    public function edit(Category $category)
+    {
+        return view('categories.edit', compact('category'));
+    }
+
+    public function update(Request $request, Category $category)
+    {
+        $request->validate([
+            'name' => 'required|min:5']);
+        $category->update([
+            'name' => $request->name,
+        ]);
+
+        return redirect()->route('category.index');
+    }
+
+    public function delete(Category $category)
+    {
+        $category->delete();
+
+        return redirect()->route('category.index');
+    }
 }
