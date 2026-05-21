@@ -10,7 +10,9 @@ class TodoController extends Controller
 {
     public function index()
     {
-        return view('todos.index');
+        $todos = Todo::all();
+
+        return view('todos.index', compact('todos'));
     }
 
     public function create()
@@ -18,6 +20,10 @@ class TodoController extends Controller
         $categories = Category::all();
 
         return view('todos.create', compact('categories'));
+    }
+    public function show(Todo $todo)
+    {
+        return view('todos.show', compact('todo'));
     }
 
     public function store(Request $request)
@@ -38,6 +44,6 @@ class TodoController extends Controller
                 'description' => $request->description,
             ],
         );
-        dd('Done');
+        return redirect()->route('todo.index');
     }
 }
