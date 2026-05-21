@@ -11,8 +11,7 @@ class TodoController extends Controller
 {
     public function index()
     {
-        $todos = Todo::all();
-
+        $todos = Todo::paginate(3);
         return view('todos.index', compact('todos'));
     }
 
