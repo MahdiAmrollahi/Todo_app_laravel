@@ -52,7 +52,7 @@ class TodoController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            Storage::delet('/storage/image'.$todo->image);
+            Storage::delet('./images/'.$todo->image);
             $file_name = time().'-'.$request->image->getClientOriginalName();
             $request->image->storeAs('images', $file_name);
         }
@@ -71,6 +71,7 @@ class TodoController extends Controller
     public function delete(Todo $todo)
     {
         $todo->delete();
+        Storage::delete('./images/'.$todo->image);
         return redirect()->route('todo.index');
     }
 
