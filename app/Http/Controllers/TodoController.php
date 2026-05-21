@@ -21,9 +21,17 @@ class TodoController extends Controller
 
         return view('todos.create', compact('categories'));
     }
+
     public function show(Todo $todo)
     {
         return view('todos.show', compact('todo'));
+    }
+
+    public function completed(Todo $todo)
+    {
+        $todo->update(['status' => true]);
+
+        return redirect()->route('todo.index');
     }
 
     public function store(Request $request)
@@ -44,6 +52,7 @@ class TodoController extends Controller
                 'description' => $request->description,
             ],
         );
+
         return redirect()->route('todo.index');
     }
 }

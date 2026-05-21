@@ -26,7 +26,7 @@
             </div>
             <div class="mb-3">
                 <label class="form-label">Description</label>
-                <textarea disabled class="form-control" name="{{ $todo->description }}" rows="3">Lorem ipsum dolor sit amet consectetur adipisicing.</textarea>
+                <textarea disabled class="form-control" name="{{ $todo->description }}" rows="3">{{ $todo->description }}</textarea>
             </div>
             <div>
                 <a href="#" class="btn btn-secondary">Edit</a>

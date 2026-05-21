@@ -26,7 +26,12 @@
                             <td>
                                 <a href="{{ route('todo.show', ['todo' => $todo->id]) }}"
                                     class="btn btn-sm btn-secondary">Show</a>
+                                
+                                @if ($todo->status)
                                 <button disabled class="btn btn-sm btn-outline-danger">Completed</button>
+                                @else
+                                <a href="{{ route('todo.completed', ['todo'=>$todo->id]) }}"  class="btn btn-sm btn-info">Done?</a>
+                                @endif
                             </td>
                         </tr>
                     @endforeach
