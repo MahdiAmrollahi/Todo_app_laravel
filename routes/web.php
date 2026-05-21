@@ -6,6 +6,9 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [TodoController::class, 'index'])->name('todo.index');
 
+Route::get('/todo/create', [TodoController::class, 'create'])->name('todo.create');
+Route::post('/todo', [TodoController::class, 'store'])->name('todo.store');
+
 // Category Route
 Route::get('/category/index', [CategoryContoller::class, 'index'])->name('category.index');
 Route::get('/category/create', [CategoryContoller::class, 'create'])->name('category.create');
